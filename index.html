@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FCEFA - Universidad Técnica de Oruro</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+        body { background-color: #f4f4f4; overflow-x: hidden; }
+
+        /* --- NAVBAR (AZUL OSCURO) --- */
+        .navbar {
+            background-color: #1a2340;
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 120px;
+            border-bottom: 4px solid #ffcc00;
+        }
+
+        .logo-container { display: flex; align-items: center; gap: 15px; }
+        .logo-img { height: 85px; }
+        .logo-text h1 { font-size: 24px; font-weight: bold; }
+        .logo-text p { font-size: 10px; text-transform: uppercase; line-height: 1.2; }
+
+        /* --- MENÚ DE NAVEGACIÓN --- */
+        .nav-links { display: flex; list-style: none; gap: 15px; }
+        .nav-item { position: relative; }
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 10px 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .nav-link:hover { color: #ffcc00; }
+        .arrow { border: solid currentColor; border-width: 0 2px 2px 0; display: inline-block; padding: 2px; transform: rotate(45deg); }
+
+        /* --- DESPLEGABLES (DROPDOWNS) --- */
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #252d52;
+            min-width: 220px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+            z-index: 1000;
+        }
+        .nav-item:hover .dropdown { display: block; }
+        .dropdown a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .dropdown a:hover { background-color: #1a2340; color: #ffcc00; }
+
+        /* --- CONTENIDO --- */
+        .hero-section { background-color: white; padding: 30px 5%; }
+        .hero-section h2 { font-size: 28px; color: #333; font-weight: 400; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+
+        /* --- IMÁGENES GRANDES (GALERÍA) --- */
+        .image-container { display: flex; flex-direction: row; gap: 20px; padding: 20px 5%; background: white; }
+        .image-box { flex: 1; position: relative; height: 400px; overflow: hidden; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .image-box img { width: 100%; height: 100%; object-fit: cover; }
+        .image-tag { position: absolute; bottom: 20px; left: 0; background: #1a2340; color: #ffcc00; padding: 10px 20px; font-weight: bold; border-right: 4px solid #ffcc00; }
+
+        /* --- ADAPTACIÓN SAMSUNG S25 --- */
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; text-align: center; height: auto; padding: 20px; }
+            .logo-container { flex-direction: column; margin-bottom: 15px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; width: 100%; }
+            .nav-link { font-size: 10px; }
+            .dropdown { position: static; width: 100%; box-shadow: none; }
+            .image-container { flex-direction: column; }
+            .image-box { height: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="img/logo.png" alt="FCEFA" class="logo-img">
+            <div class="logo-text">
+                <h1>FCEFA</h1>
+                <p>Facultad de Ciencias Económicas<br>Financieras y Administrativas</p>
+            </div>
+        </div>
+
+        <ul class="nav-links">
+            <li class="nav-item">
+                <a href="#" class="nav-link">VALORES ESTRATÉGICOS <i class="arrow"></i></a>
+                <div class="dropdown">
+                    <a href="#">Quiénes Somos</a>
+                    <a href="#">Misión-Visión</a>
+                    <a href="#">Plan de Estudios</a>
+                    <a href="#">ACERCA DE</a>
+                </div>
+            </li>
+
+            <li class="nav-item">
+                <a href="#" class="nav-link">AUTORIDADES <i class="arrow"></i></a>
+                <div class="dropdown">
+                    <a href="#">Autoridades Facultativas</a>
+                    <a href="#">Directores de Departamentos</a>
+                </div>
+            </li>
+
+            <li class="nav-item">
+                <a href="#" class="nav-link" style="color: #ffcc00;">CARRERAS <i class="arrow"></i></a>
+                <div class="dropdown">
+                    <a href="#">Economía</a>
+                    <a href="#">Contaduría Pública</a>
+                    <a href="#">Administración de Empresas</a>
+                    <a href="#">Ingeniería Comercial</a>
+                    <a href="#">Administración Financiera</a>
+                    <a href="#">Marketing y Publicidad</a>
+                    <a href="#">Comercio Internacional</a>
+                    <a href="#">Negocios Internacionales</a>
+                </div>
+            </li>
+
+            <li class="nav-item">
+                <a href="#" class="nav-link">APLICACIONES <i class="arrow"></i></a>
+                <div class="dropdown">
+                    <a href="#">Biblioteca FCEFA</a>
+                    <a href="#">Biblioteca Elibro</a>
+                    <a href="#">Moodle FCEFA</a>
+                    <a href="#">Usuario y Claves</a>
+                    <a href="#">SIA Docente</a>
+                    <a href="login.html" style="font-weight: bold; color: #ffcc00;">SIA Estudiante</a>
+                    <a href="#">Web Docente</a>
+                    <a href="#">Est. Verano</a>
+                    <a href="#">DOC. PREUNI</a>
+                    <a href="#">Lo QueFaltaba</a>
+                </div>
+            </li>
+        </ul>
+    </header>
+
+    <section class="hero-section">
+        <h2>Carrera Comercio Internacional</h2>
+    </section>
+
+    <div class="image-container">
+        <div class="image-box">
+            <img src="img/carrera1.jpg" alt="Instalaciones">
+            <div class="image-tag">INFRAESTRUCTURA FCEFA</div>
+        </div>
+        <div class="image-box">
+            <img src="img/carrera2.jpg" alt="Estudiantes">
+            <div class="image-tag">COMERCIO INTERNACIONAL</div>
+        </div>
+    </div>
+
+</body>
+</html>
